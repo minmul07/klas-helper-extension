@@ -61,6 +61,8 @@ function initializeDarkMode() {
       darkModeEnabled && location.pathname === '/std/hak/hakjuk/LiberalMajorStdPage.do');
     document.documentElement?.toggleAttribute('data-kh-evaluation-dark',
       darkModeEnabled && location.pathname === '/std/cps/inqire/LctreEvlViewStdPage.do');
+    document.documentElement?.toggleAttribute('data-kh-exam-result-dark',
+      darkModeEnabled && location.pathname === '/std/lis/evltn/popwin/ExamPaperResultStdPage.do');
     if (!darkModeEnabled) {
       darkStyle?.remove();
       initialDarkStyle?.remove();

@@ -79,12 +79,13 @@ test('tuition emphasis is scoped to its route and removed when dark mode is disa
     assert.equal(h.attributes.size, 0);
   }
 });
-test('major selection, transfer, and evaluation styles only apply on their own pages in dark mode', async () => {
+test('page-specific styles only apply on their own pages in dark mode', async () => {
   const pages = [
     ['/std/hak/hakjuk/DetailMajorSelectStdPage.do', 'data-kh-major-menu-dark'],
     ['/std/hak/hakjuk/MajorTrnasSelectStdPage.do', 'data-kh-major-menu-dark'],
     ['/std/hak/hakjuk/LiberalMajorStdPage.do', 'data-kh-liberal-major-dark'],
     ['/std/cps/inqire/LctreEvlViewStdPage.do', 'data-kh-evaluation-dark'],
+    ['/std/lis/evltn/popwin/ExamPaperResultStdPage.do', 'data-kh-exam-result-dark'],
   ];
   const home = harness();
   await home.resolve({ useDark: 'ON' });

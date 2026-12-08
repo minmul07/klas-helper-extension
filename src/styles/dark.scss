@@ -247,6 +247,54 @@ html[data-kh-evaluation-dark] #appModule {
   }
 }
 
+// KLAS uses the questionnaire stylesheet for both taking and reviewing quizzes.
+html:is([data-kh-exam-result-dark], :has(> head > link[rel~="stylesheet"][href*="/assets/modules/std/css/questionnaire.css"])) {
+  .quiz {
+    p { color: var(--kh-text); }
+
+    .guidetxt, .checktype, article.bggray, article.manual {
+      background-color: var(--kh-surface) !important;
+      border-color: var(--kh-divider);
+      color: var(--kh-text);
+    }
+
+    article p span, ol li.answer label { color: var(--kh-warning); }
+    ol li label:hover { background-color: var(--kh-hover); }
+
+    ol li label:is(.checked, :has(input:checked)) {
+      background-color: var(--kh-hover);
+      box-shadow: inset 0 -2px var(--kh-link);
+    }
+
+    ol li label:has(input:focus-visible) {
+      outline: 2px solid var(--kh-link);
+      outline-offset: 2px;
+    }
+  }
+
+  .examintionright, .progresstime {
+    background-color: var(--kh-surface);
+    border-color: var(--kh-divider);
+  }
+
+  .progresstime span { color: var(--kh-text); }
+  .btnCon .page { color: var(--kh-secondary); }
+  .btnCon .page em { color: var(--kh-warning); }
+}
+
+html[data-kh-exam-result-dark] .popWindow .quiz {
+  // KLAS distinguishes submitted options and answer explanations by inline background colors.
+  > .guidetxt[style*="#FFFF8F" i] {
+    background-color: var(--kh-raised) !important;
+    border-inline-start-color: var(--kh-warning);
+  }
+
+  > .guidetxt[style*="#C5C0FF" i] { border-inline-start-color: var(--kh-link); }
+
+  > :is(p, .guidetxt) > font[color="blue" i] { color: var(--kh-link); }
+  > :is(p, .guidetxt) > font[color="red" i] { color: var(--kh-danger); }
+}
+
 /* Keep timetable hue identities, darken their surfaces for white text. */
 $schedule-colors: #28534b, #594923, #2d513b, #4d365e, #57355a,
   #354367, #5d4033, #584a16, #573b57, #652e2e, #30466b,
