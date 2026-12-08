@@ -1,4 +1,5 @@
 import routes from './routes';
+import './styles/header.scss';
 import {
   insertLibrary,
 } from './utils/dom';

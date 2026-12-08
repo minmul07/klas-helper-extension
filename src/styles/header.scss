@@ -1,0 +1,26 @@
+@media (min-width: 768px) and (max-width: 991.98px) {
+  header > .navbar.bg-top {
+    // Let wrapped account text expand the header above the course bar.
+    height: auto;
+    min-height: 60px;
+
+    > .container > .toplogo {
+      display: flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: .5rem;
+
+      > .navbar-brand {
+        min-width: 0;
+        margin-right: 0;
+
+        > img {
+          max-width: 100%;
+          height: auto;
+        }
+      }
+
+      > .navtoggler { flex-shrink: 0; }
+    }
+  }
+}
