@@ -24,3 +24,50 @@
     }
   }
 }
+
+header > .navbar.bg-top:has(.klas-helper-session-actions) {
+  height: auto;
+  min-height: 60px;
+
+  .klas-helper-session-actions {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .35em;
+    white-space: nowrap;
+  }
+}
+
+#appHeaderSubj:has(.subjectLectureInfo) > .container > .row {
+  height: auto !important;
+  min-height: 37px;
+
+  > .subtitle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    align-content: center;
+    gap: .2rem 1rem;
+    padding-block: .4rem;
+    overflow-wrap: anywhere;
+
+    > .subjecttime {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 .75rem;
+      min-width: 0;
+      max-width: 100%;
+      padding-left: 0;
+    }
+
+    .subjectLectureInfo {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+  }
+}

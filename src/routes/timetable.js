@@ -4,6 +4,7 @@
  */
 
 import { addListenerByTimer } from '../utils/dom';
+import { fitTimetableRows } from '../utils/timetableLayout';
 import {
   VIRTUAL_ROW_FLAG,
   fetchUnscheduledLectures,
@@ -93,6 +94,8 @@ export const handleTimeTable = () => {
       }
     });
   }
+
+  document.querySelectorAll('table.scheduletb').forEach(fitTimetableRows);
 };
 
 /**

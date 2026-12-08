@@ -75,7 +75,7 @@ export default () => {
   // Delete session element
   $('.toplogo').css({ 'max-width': '30%' });
   $('.navtxt').css({ 'max-width': '70%', 'min-width': '70%' });
-  const sessionAutoRenewContainer = $('<span style="">자동 세션 갱신 중</span>');
+  const sessionAutoRenewContainer = $('<span>자동 세션 갱신 중</span>');
   const noticeButton = $('<button style="color: #afa5a9; background: none; border: 2px solid #afa5a9; border-radius: 25%; cursor: pointer; margin: 5px; font-size: 10px; padding: 2px 4px; line-height: 1; height: 20px;"><i class="fas fa-exclamation"></i></button>');
 
   // klas-helper-text 요소를 찾아서 sessionAutoRenewButton 추가
@@ -87,7 +87,15 @@ export default () => {
     }
   }, 100);
 
-  $('#remainingCounter').after(sessionAutoRenewContainer);
+  const logout = $('.navtxt > a[onclick*="fnCmdLogout"]');
+  if (logout.length) {
+    const logoutIcon = logout.next('.fa-sign-out-alt');
+    const sessionActions = $('<span class="klas-helper-session-actions"></span>').insertBefore(logout);
+    sessionActions.append(sessionAutoRenewContainer, logout, logoutIcon);
+  }
+  else {
+    $('#remainingCounter').after(sessionAutoRenewContainer);
+  }
   const noticeTitle = 'KLAS Helper 공지사항';
   const noticeBody = `<p style="font-weight: bold;">안녕하세요. KLAS Helper 확장 프로그램 개발팀 kw-service입니다.</p>
   <p>저희는 2020년 KLAS로 처음 전환되기 시작한 몇 달 뒤부터 지원을 시작해, 지금까지 평균 약 8천명의 재학생 분들이 해당 확장 프로그램을 사용해 주시고 있습니다.</p>

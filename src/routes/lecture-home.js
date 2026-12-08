@@ -58,35 +58,24 @@ const addBoard = async () => {
 };
 
 // 강의계획서 조회 버튼 추가
-const addLecturePlan = async () => {
-  const redirectLectureHandler = async () => {
-    const selectedSubj = $("input[name='selectedSubj']").val();
-    window.open('https://klas.kw.ac.kr/std/cps/atnlc/popup/LectrePlanStdView.do?selectSubj=' + selectedSubj, '', 'width=1000, height=800, scrollbars=yes, title=강의계획서 조회');
-  };
-  const lectureElem = $('<span class="subjectLectureInfo">강의계획서 조회</span>');
-  // set style
-  lectureElem.css({
-    'margin-left': '15px',
-  });
-  lectureElem.click(redirectLectureHandler);
-  $('.subtitle').append(lectureElem);
-
-  // 계절학기(여름·겨울)는 시간표 문구가 길어 상단 막대 밖으로 줄바꿈되면 "강의계획서 조회"가 가려지므로,
-  // 해당 학기에서만 한 줄로 유지하고 문구를 줄여 버튼이 항상 보이게 합니다. (1·2학기는 기존 모양 그대로)
-  if (!document.getElementById('klas-helper-lecture-bar')) {
-    $('<style id="klas-helper-lecture-bar"></style>').text(`
-      .subjectnameba .subtitle.${COMPACT_CLASS} { display: flex; align-items: baseline; white-space: nowrap; }
-      .subjectnameba .subtitle.${COMPACT_CLASS} .subjectname { flex: none; }
-      .subjectnameba .subtitle.${COMPACT_CLASS} .subjecttime { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-      .subjectnameba .subtitle.${COMPACT_CLASS} .subjectLectureInfo { flex: none; }
-    `).appendTo('head');
+const addLecturePlan = () => {
+  const header = document.querySelector('#appHeaderSubj');
+  if (!header) {
+    return;
   }
 
-  compressScheduleHeader();
-};
+  const lecturePlan = document.createElement('button');
+  lecturePlan.type = 'button';
+  lecturePlan.className = 'subjectLectureInfo';
+  lecturePlan.textContent = '강의계획서 조회';
+  lecturePlan.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const selectedSubj = $("input[name='selectedSubj']").val();
+    window.open('https://klas.kw.ac.kr/std/cps/atnlc/popup/LectrePlanStdView.do?selectSubj=' + selectedSubj, '', 'width=1000, height=800, scrollbars=yes, title=강의계획서 조회');
+  });
 
-/** 계절학기 강의실의 상단 막대에 붙이는 클래스 */
-const COMPACT_CLASS = 'klas-helper-compact';
+  updateScheduleHeader(header, lecturePlan);
+};
 
 /** 현재 강의실의 학기가 계절학기(3: 여름, 4: 겨울)인지 확인 */
 const isSeasonalSemester = () => {
@@ -104,10 +93,20 @@ const isSeasonalSemester = () => {
  * 과목을 바꿔 문구가 갱신되면 다시 판단합니다. 원래 문구는 마우스를 올렸을 때 툴팁으로 보여 줍니다.
  * 1·2학기에는 아무것도 바꾸지 않습니다.
  */
-const compressScheduleHeader = () => {
+const updateScheduleHeader = (header, lecturePlan) => {
   const apply = () => {
-    const subtitle = document.querySelector('.subtitle');
-    const element = subtitle?.querySelector('.subjecttime');
+    const subtitle = header.querySelector('.subtitle');
+    if (!subtitle) {
+      return;
+    }
+
+    const element = subtitle.querySelector('.subjecttime');
+    // Group the schedule and button without moving the Vue text node.
+    const buttonParent = element ?? subtitle;
+    if (lecturePlan.parentElement !== buttonParent) {
+      buttonParent.append(lecturePlan);
+    }
+
     const textNode = element && [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.nodeValue.trim());
 
     if (!textNode) {
@@ -118,8 +117,6 @@ const compressScheduleHeader = () => {
 
     // 1·2학기: 이전에 줄여 둔 문구가 남아 있으면 되돌리고, 그 외에는 아무것도 하지 않습니다
     if (!isSeasonalSemester()) {
-      subtitle.classList.remove(COMPACT_CLASS);
-
       if (element.dataset.klasHelperOriginal && current === element.dataset.klasHelperCompressed && current !== element.dataset.klasHelperOriginal) {
         // 함수로 치환해 문구 안의 $& 같은 특수 패턴이 해석되지 않게 합니다
         const original = element.dataset.klasHelperOriginal;
@@ -138,8 +135,6 @@ const compressScheduleHeader = () => {
       return;
     }
 
-    subtitle.classList.add(COMPACT_CLASS);
-
     // 이미 줄여 둔 문구이면 건너뜁니다 (우리가 바꾼 값에 반응해 다시 실행되는 것도 여기서 끝남)
     if (element.dataset.klasHelperCompressed === current) {
       return;
@@ -156,19 +151,14 @@ const compressScheduleHeader = () => {
   };
 
   // 줄여진 문구 위에 마우스를 올리면 원래 문구 전체를 보여 줍니다 (계절학기에서만)
-  $('.subtitle').on('mouseenter', '.subjecttime', function () {
-    if (this.closest('.subtitle').classList.contains(COMPACT_CLASS)) {
-      this.title = this.dataset.klasHelperOriginal || this.textContent.trim();
+  $(header).on('mouseenter', '.subjecttime', function () {
+    if (this.dataset.klasHelperOriginal) {
+      this.title = this.dataset.klasHelperOriginal;
       this.dataset.klasHelperTitled = 'true';
     }
   });
 
-  const target = document.querySelector('#appHeaderSubj') || document.querySelector('.subtitle');
-
-  if (target) {
-    new MutationObserver(apply).observe(target, { childList: true, characterData: true, subtree: true });
-  }
-
+  new MutationObserver(apply).observe(header, { childList: true, characterData: true, subtree: true });
   apply();
 };
 

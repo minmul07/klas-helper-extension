@@ -1,0 +1,15 @@
+table.scheduletb.klas-helper-timetable {
+  > tbody > tr { height: var(--kh-period-height, auto); }
+
+  td:has(> div[class*="lessontime"]) {
+    position: relative;
+
+    > div[class*="lessontime"] {
+      inset: 0 0 auto;
+      width: auto;
+      height: var(--kh-lesson-height, auto) !important;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+}
