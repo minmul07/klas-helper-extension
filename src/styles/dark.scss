@@ -182,6 +182,71 @@ html[data-kh-tuition-dark] #appModule {
   }
 }
 
+html[data-kh-major-menu-dark] #appModule {
+  > .section-title { color: var(--kh-text); }
+  > .menu-container > .menu-item {
+    background-color: var(--kh-raised);
+    border-color: var(--kh-control-border);
+    color: var(--kh-text);
+
+    &:is(:hover, :focus-visible) {
+      background-color: var(--kh-hover);
+      border-color: var(--kh-link);
+      color: var(--kh-link);
+    }
+
+    > .menu-desc { color: var(--kh-secondary); }
+  }
+}
+
+html[data-kh-liberal-major-dark] #appModule > .notice-box {
+  background-color: var(--kh-raised);
+  border-color: var(--kh-divider);
+  color: var(--kh-text);
+
+  .highlight { color: var(--kh-secondary); }
+  strong { color: var(--kh-link); }
+  .notice-text { color: var(--kh-danger); }
+}
+
+html[data-kh-evaluation-dark] #appModule {
+  > table font[color="blue" i] { color: var(--kh-link); }
+  > table font[color="990000" i] { color: var(--kh-danger); }
+
+  .klas-helper-evaluation-bulk {
+    background-color: var(--kh-surface);
+    border-color: var(--kh-divider) !important;
+
+    > div:first-child {
+      background-color: var(--kh-raised) !important;
+      border-bottom-color: var(--kh-divider) !important;
+    }
+  }
+
+  .tablegw input[type="radio"] {
+    + label {
+      background-color: var(--kh-raised);
+      border-color: var(--kh-control-border);
+      color: var(--kh-text);
+    }
+
+    &:not(:checked):not(:disabled) + label:hover { background-color: var(--kh-hover); }
+
+    &:checked + label {
+      background-color: var(--kh-link);
+      border-color: var(--kh-link);
+      color: var(--kh-bg);
+    }
+
+    &:focus + label { outline-color: var(--kh-link); }
+  }
+
+  .evl-submitbar {
+    background-color: var(--kh-surface);
+    border-top-color: var(--kh-divider);
+  }
+}
+
 /* Keep timetable hue identities, darken their surfaces for white text. */
 $schedule-colors: #28534b, #594923, #2d513b, #4d365e, #57355a,
   #354367, #5d4033, #584a16, #573b57, #652e2e, #30466b,
@@ -253,6 +318,14 @@ $shortcut-colors: (
 }
 #lrnCerti > .layerTip {
   background-color: var(--kh-surface) !important;
+}
+#appLrnTalk {
+  .inbox_msg { border-color: var(--kh-divider) !important; }
+  .sent_msg > p {
+    background-color: var(--kh-raised) !important;
+    color: var(--kh-text) !important;
+  }
+  .time_date { color: var(--kh-muted) !important; }
 }
 .c-title, .c-weekday, .c-day-content, .c-header, .c-arrow {
   color: var(--kh-text) !important;

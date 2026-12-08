@@ -48,11 +48,20 @@ function initializeDarkMode() {
   });
 
   function applyDarkMode() {
+    const darkModeEnabled = settings.currentState !== 'OFF' && settings.useDark === 'ON';
     // Scope notice colors by route, without changing authored course posts.
     document.documentElement?.toggleAttribute('data-kh-tuition-dark',
-      settings.currentState !== 'OFF' && settings.useDark === 'ON' &&
-      location.pathname === '/std/hak/erollmnt/TutionNtPage.do');
-    if (settings.currentState === 'OFF' || settings.useDark !== 'ON') {
+      darkModeEnabled && location.pathname === '/std/hak/erollmnt/TutionNtPage.do');
+    document.documentElement?.toggleAttribute('data-kh-major-menu-dark',
+      darkModeEnabled && (
+        location.pathname === '/std/hak/hakjuk/DetailMajorSelectStdPage.do' ||
+        location.pathname === '/std/hak/hakjuk/MajorTrnasSelectStdPage.do'
+      ));
+    document.documentElement?.toggleAttribute('data-kh-liberal-major-dark',
+      darkModeEnabled && location.pathname === '/std/hak/hakjuk/LiberalMajorStdPage.do');
+    document.documentElement?.toggleAttribute('data-kh-evaluation-dark',
+      darkModeEnabled && location.pathname === '/std/cps/inqire/LctreEvlViewStdPage.do');
+    if (!darkModeEnabled) {
       darkStyle?.remove();
       initialDarkStyle?.remove();
       return;

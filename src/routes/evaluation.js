@@ -6,7 +6,7 @@
 export default () => {
   // 일괄 선택 기능
   $('.tablegw').before(`
-    <div style="border: 1px solid #ddd; margin: 20px 0 35px 0">
+    <div class="klas-helper-evaluation-bulk" style="border: 1px solid #ddd; margin: 20px 0 35px 0">
       <div style="background-color: #d3e9f8; border-bottom: 1px solid #ddd; font-weight: bold; padding: 5px; text-align: center">일괄 선택 기능</div>
       <div style="overflow: hidden; padding: 10px 0; text-align: center">
         <div style="float: left; width: 25%">
